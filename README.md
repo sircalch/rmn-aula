@@ -1,6 +1,6 @@
 # RMN Aula
 
-Procesador de RMN 1D en español para aprender y enseñar, que además muestra cuánto cambia un resultado según cómo se procesa. *Andrés Monreal Ciencia.* Versión 0.2.
+Procesador de RMN 1D en español para aprender y enseñar, que además muestra cuánto cambia un resultado según cómo se procesa. *Andrés Monreal Ciencia.* Versión 0.3.
 
 **[Usarlo en el navegador](https://sircalch.github.io/rmn-aula/)** · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672468.svg)](https://doi.org/10.5281/zenodo.25672468)
 
