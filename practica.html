@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica · ¿Cuánto depende un resultado de RMN de cómo se procesa?</title>
+<style>
+@page { size: letter; margin: 14mm 16mm; }
+body { max-width: 720px; margin: 24px auto; padding: 0 16px; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; color: #252a30; }
+h1, h2 { font-family: "Source Serif 4", Georgia, serif; color: #0b1f33; line-height: 1.2; }
+h1 { font-size: 22px; margin: 0 0 2px; }
+h2 { font-size: 15px; margin: 16px 0 6px; border-bottom: 1px solid #d8e0e7; padding-bottom: 2px; }
+p { margin: 5px 0; }
+ol, ul { margin: 5px 0; padding-left: 22px; }
+li { margin-bottom: 3px; }
+.sub { color: #607080; font-style: italic; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th, td { border: 1px solid #b9c5cf; padding: 3px 6px; text-align: left; height: 24px; }
+th { font-weight: 600; background: #f4f6f8; }
+.line { border-bottom: 1px solid #b9c5cf; height: 24px; }
+.data p { margin: 10px 0; }
+h2 { break-after: avoid; }
+@media print { .screen { display: none; } }
+@media print { body { margin: 0; padding: 0; max-width: none; font-size: 11.5px; } a { color: inherit; text-decoration: none; } .page { break-before: page; } .page h2:first-child { margin-top: 0; } }
+</style>
+</head>
+<body>
+
+<p class="screen"><a href="practica.pdf">Descargar en PDF</a> · <a href="index.html">Ir al programa</a></p>
+<h1>¿Cuánto depende un resultado de RMN de cómo se procesa?</h1>
+<p class="sub">Práctica con RMN Aula · Andrés Monreal Ciencia · 60 a 90 minutos</p>
+<p class="data">Nombre: ______________________________ &nbsp; Grupo: __________ &nbsp; Fecha: __________</p>
+
+<h2>Objetivos</h2>
+<ul>
+  <li>Procesar un FID de <sup>1</sup>H: apodización, fase, línea base e integración.</li>
+  <li>Obtener proporciones de protones a partir de las integrales.</li>
+  <li>Reconocer que un resultado depende de decisiones de quien procesa, y decir cuáles pesan más.</li>
+</ul>
+<p><strong>Necesitas</strong> una computadora con navegador y la página <a href="https://sircalch.github.io/rmn-aula/">sircalch.github.io/rmn-aula</a>. No hay que instalar nada.</p>
+
+<h2>Parte A. Una muestra simulada</h2>
+<p>Pulsa <strong>Ejemplo simulado</strong>. Es un espectro calculado, parecido al del acetato de etilo, y llega con la fase mal a propósito.</p>
+<ol>
+  <li>Antes de tocar nada, dibuja cómo se ve un pico. ¿Qué tiene de raro?</li>
+  <li>Corrige la fase a mano con <strong>PH0</strong> y <strong>PH1</strong>. Anota tus valores. Después pulsa <strong>Ajustar automáticamente</strong> y compara.</li>
+  <li>Mueve <strong>LB</strong> a 0 Hz y a 3 Hz. ¿Qué se gana y qué se pierde? Déjalo en 0.3 Hz.</li>
+  <li>Pulsa <strong>Integrar</strong> (o la tecla I) y arrastra sobre las señales cercanas a 4.1, 2.0 y 1.3 ppm. Usa <strong>Acercar</strong> (Z) para elegir bien los límites y <strong>Ver todo</strong> (F) para regresar.</li>
+  <li>En la tabla <strong>Integrales</strong>, escribe <strong>2</strong> en la señal de 4.1 ppm. Las demás quedan en protones.</li>
+</ol>
+<table>
+  <tr><th>Fase</th><th>PH0 (°)</th><th>PH1 (°)</th></tr>
+  <tr><td>A mano</td><td></td><td></td></tr>
+  <tr><td>Automática</td><td></td><td></td></tr>
+</table>
+<table>
+  <tr><th>Señal (ppm)</th><th>Área (H)</th><th>Forma del pico</th><th>Grupo que propones</th></tr>
+  <tr><td>4.1</td><td>2 (referencia)</td><td></td><td></td></tr>
+  <tr><td>2.0</td><td></td><td></td><td></td></tr>
+  <tr><td>1.3</td><td></td><td></td><td></td></tr>
+</table>
+<ol start="6">
+  <li>En <strong>Sensibilidad al procesamiento</strong>, deja la variación «normal» y pulsa <strong>Calcular</strong>. ¿Entre qué valores queda cada proporción el 95 % de las veces?</li>
+</ol>
+<div class="line"></div><div class="line"></div>
+
+<div class="page">
+<h2>Parte B. Un espectro medido</h2>
+<p>Pulsa <strong>Ejemplo medido</strong>: es un espectro real de <sup>1</sup>H a 400 MHz (datos de Jingyi Hu, doi:10.5281/zenodo.17083860, CC BY 4.0). Ya trae la fase ajustada y dos integrales de muestra. Aquí no se asignan las señales.</p>
+<ol>
+  <li>Compáralo con el simulado. Menciona dos diferencias que hagan más difícil integrarlo.</li>
+</ol>
+<div class="line"></div><div class="line"></div>
+<ol start="2">
+  <li>Pulsa <strong>Calcular</strong> con las integrales que trae. Anota la primera fila de la tabla.</li>
+  <li>Borra las integrales (×) y marca las tuyas sobre las mismas señales. Calibra la ancha en 1. Calcula otra vez.</li>
+  <li>Con tus integrales, cambia la variación a «amplia» y calcula. ¿Creció o disminuyó la desviación? No siempre crece: explica qué pudo pasar al mover los límites de las dos integrales a la vez.</li>
+</ol>
+<table>
+  <tr><th>Caso</th><th>Tu valor</th><th>Intervalo 95 %</th><th>Desv. por proceso</th><th>Desv. por ruido</th><th>Lo que más pesa</th></tr>
+  <tr><td>De muestra, normal</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Tuyas, normal</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Tuyas, amplia</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>Comparen en el grupo</h2>
+<p>Cada quien anota en el pizarrón su valor del caso «Tuyas, normal».</p>
+<table>
+  <tr><th>Valor menor del grupo</th><th>Valor mayor del grupo</th><th>¿Cuántos caen fuera de tu intervalo?</th></tr>
+  <tr><td></td><td></td><td></td></tr>
+</table>
+
+<h2>Preguntas</h2>
+<ol>
+  <li>¿Qué es más grande, la variación por ruido o por procesamiento? ¿Serviría de algo acumular más barridos?</li>
+</ol>
+<div class="line"></div><div class="line"></div>
+<ol start="2">
+  <li>¿Las diferencias del grupo se parecen al intervalo del programa? Propón una razón si no.</li>
+</ol>
+<div class="line"></div><div class="line"></div>
+<ol start="3">
+  <li>Escribe cómo reportarías tu proporción para que otra persona pueda repetirla. Incluye las decisiones de procesamiento.</li>
+</ol>
+<div class="line"></div><div class="line"></div><div class="line"></div>
+<p class="sub">El intervalo del programa explora cuánto cambia el resultado con variaciones que se supusieron de antemano. No es una incertidumbre validada y no incluye preparación de la muestra, relajación ni equipo.</p>
+</div>
+</body>
+</html>

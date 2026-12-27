@@ -6,6 +6,8 @@ Procesador de RMN 1D en español para aprender y enseñar, que además muestra c
 
 También puedes descargarlo y abrir `index.html`. No instala nada y tus archivos no salen de tu computadora.
 
+**Para clase:** [práctica de dos páginas](https://sircalch.github.io/rmn-aula/practica.html) ([PDF](practica.pdf)).
+
 ## Qué hace
 
 - Abre FID de Bruker (`fid` + `acqus`), JCAMP-DX ya transformado y CSV (ppm, intensidad).
