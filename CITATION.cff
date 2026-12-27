@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Si usas este programa, cítalo así."
+title: "RMN Aula"
+abstract: "Procesador de RMN 1D en español que muestra cuánto cambian las proporciones de integrales según las decisiones de procesamiento."
+type: software
+version: 0.1.0
+date-released: 2026-12-26
+license: MIT
+authors:
+  - family-names: "Monreal Hernández"
+    given-names: "Andrés"
+    orcid: "https://orcid.org/0009-0009-1207-8597"
+keywords: [NMR, qNMR, incertidumbre, enseñanza, procesamiento de señales]

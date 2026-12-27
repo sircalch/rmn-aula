@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMN Aula · Andrés Monreal Ciencia</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>RMN Aula</h1>
+  <span class="byline">Andrés Monreal Ciencia</span>
+  <div class="actions">
+    <button id="example">Ejemplo simulado</button>
+    <label class="button primary">Abrir espectro…
+      <input id="file" type="file" multiple accept=".csv,.txt,.tsv,.dx,.jdx,.jcamp,*">
+    </label>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <section id="fid-controls" hidden>
+      <details open>
+      <summary><h2>Apodización</h2></summary>
+      <label class="row" title="Más ensanchamiento: menos ruido y picos más anchos">LB <input id="lb" type="range" min="0" max="5" step="0.1" value="0.3"> <output id="lb-out">0.3 Hz</output></label>
+    </details>
+    </section>
+    <section id="phase-controls" hidden>
+      <details open>
+      <summary><h2>Fase</h2></summary>
+      <label class="row">PH0 <input id="ph0" type="range" min="-180" max="180" step="0.5" value="0"> <output id="ph0-out"></output></label>
+      <label class="row">PH1 <input id="ph1" type="range" min="-360" max="360" step="1" value="0"> <output id="ph1-out"></output></label>
+      <button id="autophase">Ajustar automáticamente</button>
+    </details>
+    </section>
+    <section>
+      <details open>
+      <summary><h2>Línea base</h2></summary>
+      <label><input id="baseline" type="checkbox"> Restar polinomio de grado
+        <select id="order"><option>1</option><option selected>3</option><option>5</option></select></label>
+    </details>
+    </section>
+    <section>
+      <details>
+      <summary><h2>Picos</h2></summary>
+      <label><input id="show-peaks" type="checkbox"> Rotular desplazamientos</label>
+      <label class="row">Umbral <input id="threshold" type="range" min="5" max="100" step="1" value="15"></label>
+    </details>
+    </section>
+    <section>
+      <details open>
+      <summary><h2>Integrales</h2></summary>
+      <p>Pulsa I y arrastra sobre una señal. Edita un valor para calibrar.</p>
+      <table id="integrals"><thead><tr><th>ppm</th><th>Área rel.</th><th></th></tr></thead><tbody></tbody></table>
+    </details>
+    </section>
+    <section>
+      <details open>
+      <summary><h2>Sensibilidad al procesamiento</h2></summary>
+      <p>Cuánto cambian las integrales si se procesa de otra manera. Pide dos o más.</p>
+      <label class="row">Variación <select id="preset"><option value="estrecha">estrecha</option><option value="normal" selected>normal</option><option value="amplia">amplia</option></select></label>
+      <button id="analyze" class="primary">Calcular</button>
+    </details>
+    </section>
+    <section>
+      <details>
+      <summary><h2>Exportar</h2></summary>
+      <div class="actions">
+        <button id="save-png">Figura PNG</button>
+        <button id="save-spectrum">Espectro CSV</button>
+        <button id="save-report">Tabla CSV</button>
+      </div>
+    </details>
+    </section>
+  </aside>
+
+  <div class="work">
+    <div class="toolbar">
+      <span class="segmented">
+        <button id="tool-zoom" class="tool active">Acercar <kbd>Z</kbd></button>
+        <button id="tool-integrate" class="tool">Integrar <kbd>I</kbd></button>
+      </span>
+      <button id="full">Ver todo <kbd>F</kbd></button>
+      <button id="taller" title="Más alto (flecha arriba)">▲</button>
+      <button id="shorter" title="Más bajo (flecha abajo)">▼</button>
+      <span id="cursor"></span>
+    </div>
+    <p id="info"></p>
+    <canvas id="plot" aria-label="Espectro de RMN"></canvas>
+    <p id="status" role="status"></p>
+    <section id="results" hidden></section>
+    <p class="note">Formatos: CSV (ppm, intensidad), JCAMP-DX transformado, o <code>fid</code> + <code>acqus</code> (+ <code>procs</code>) de Bruker. Los archivos no salen de tu computadora.</p>
+  </div>
+</main>
+
+<script src="core.js"></script>
+<script src="multiverse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
