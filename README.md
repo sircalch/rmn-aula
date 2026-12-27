@@ -1,6 +1,6 @@
 # RMN Aula
 
-Procesador de RMN 1D en español para aprender y enseñar, que además muestra cuánto cambia un resultado según cómo se procesa. *Andrés Monreal Ciencia.* Versión 0.1.
+Procesador de RMN 1D en español para aprender y enseñar, que además muestra cuánto cambia un resultado según cómo se procesa. *Andrés Monreal Ciencia.* Versión 0.2.
 
 **[Usarlo en el navegador](https://sircalch.github.io/rmn-aula/)** · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672468.svg)](https://doi.org/10.5281/zenodo.25672468)
 
@@ -8,8 +8,12 @@ También puedes descargarlo y abrir `index.html`. No instala nada y tus archivos
 
 **Para clase:** [práctica de dos páginas](https://sircalch.github.io/rmn-aula/practica.html) ([PDF](practica.pdf)).
 
+**In English:** [open the app](https://sircalch.github.io/rmn-aula/?lang=en).
+
 ## Qué hace
 
+- **Reporte para entregar:** tras el análisis, descarga una hoja con las decisiones de procesamiento y los intervalos.
+- Interfaz en español e inglés.
 - Abre FID de Bruker (`fid` + `acqus`), JCAMP-DX ya transformado y CSV (ppm, intensidad).
 - Transformada de Fourier, ensanchamiento, fase manual y automática, línea base.
 - Picos, integrales calibrables y exportación a PNG y CSV.

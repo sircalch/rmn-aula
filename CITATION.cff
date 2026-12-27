@@ -3,7 +3,7 @@ message: "Si usas este programa, cítalo así."
 title: "RMN Aula"
 abstract: "Procesador de RMN 1D en español que muestra cuánto cambian las proporciones de integrales según las decisiones de procesamiento."
 type: software
-version: 0.1.0
+version: 0.2.0
 doi: 10.5281/zenodo.25672468
 url: "https://sircalch.github.io/rmn-aula/"
 repository-code: "https://github.com/sircalch/rmn-aula"

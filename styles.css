@@ -8,6 +8,7 @@ h1 { margin: 0; font: 600 22px/1.2 var(--serif); color: var(--navy); }
 .byline { font: italic 13px var(--serif); color: var(--slate); }
 header .actions { margin-left: auto; align-self: center; }
 .doc { margin-right: 8px; color: var(--teal); }
+#results .actions { margin-top: 10px; }
 
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
 aside { overflow-y: auto; background: #fff; border-right: 1px solid var(--line); }

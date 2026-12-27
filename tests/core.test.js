@@ -73,6 +73,19 @@ test("el ejemplo medido se abre y queda en fase", () => {
   for (const it of e.integrals) assert.ok(R.integrate(spec.ppm, y, it.lo, it.hi) > 0);
 });
 
+test("todo texto traducible tiene su versión en inglés", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const { EN } = require("../i18n.js");
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  const used = [...read("app.js").matchAll(/\bT\("((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+  for (const f of ["core.js", "multiverse.js"]) {
+    // mensajes fijos (los que llevan números se quedan en español)
+    used.push(...[...read(f).matchAll(/new Error\("([^"]*)"\)/g)].map((m) => m[1]).filter((t) => !t.includes("FFT")));
+  }
+  used.push(...Object.values(require("../multiverse.js").NAMES), ...Object.keys(require("../multiverse.js").PRESETS));
+  assert.deepEqual(used.filter((t) => EN[t] === undefined), []);
+});
+
 test("las integrales guardan la proporción 2:3:3", () => {
   const { spec, y } = processedExample();
   const q = R.integrate(spec.ppm, y, 4.0, 4.25);
