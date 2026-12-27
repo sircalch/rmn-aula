@@ -2,7 +2,9 @@
 
 Procesador de RMN 1D en español para aprender y enseñar, que además muestra cuánto cambia un resultado según cómo se procesa. *Andrés Monreal Ciencia.* Versión 0.1.
 
-Abre `index.html` en el navegador. No instala nada y los datos no salen de tu computadora.
+**[Usarlo en el navegador](https://sircalch.github.io/rmn-aula/)** · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672468.svg)](https://doi.org/10.5281/zenodo.25672468)
+
+También puedes descargarlo y abrir `index.html`. No instala nada y tus archivos no salen de tu computadora.
 
 ## Qué hace
 
@@ -50,4 +52,4 @@ Las pruebas automáticas usan datos sintéticos.
 
 ## Licencia y cita
 
-Código bajo licencia MIT (`LICENSE`). Para citarlo, ver `CITATION.cff`.
+Código bajo licencia MIT (`LICENSE`). Para citarlo: doi:10.5281/zenodo.25672468 (ver `CITATION.cff`).
