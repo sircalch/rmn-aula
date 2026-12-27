@@ -11,7 +11,7 @@ También puedes descargarlo y abrir `index.html`. No instala nada y tus archivos
 - Abre FID de Bruker (`fid` + `acqus`), JCAMP-DX ya transformado y CSV (ppm, intensidad).
 - Transformada de Fourier, ensanchamiento, fase manual y automática, línea base.
 - Picos, integrales calibrables y exportación a PNG y CSV.
-- Incluye un ejemplo **simulado**, no medido.
+- Trae un ejemplo **medido** (datos de Jingyi Hu, doi:10.5281/zenodo.17083860, CC BY 4.0, en `ejemplo-real.js`) y uno **simulado**.
 
 ## Incertidumbre por decisiones de procesamiento
 
@@ -52,4 +52,4 @@ Las pruebas automáticas usan datos sintéticos.
 
 ## Licencia y cita
 
-Código bajo licencia MIT (`LICENSE`). Para citarlo: doi:10.5281/zenodo.25672468 (ver `CITATION.cff`).
+Código bajo licencia MIT (`LICENSE`). Los datos de `ejemplo-real.js` son de Jingyi Hu, bajo CC BY 4.0. Para citarlo: doi:10.5281/zenodo.25672468 (ver `CITATION.cff`).

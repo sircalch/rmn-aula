@@ -61,6 +61,18 @@ test("la fase automática de un FID no depende del LB de la persona", () => {
   assert.ok(Math.abs(p.ph0 + 55) < 4, "ph0 = " + p.ph0);
 });
 
+test("el ejemplo medido se abre y queda en fase", () => {
+  const e = require("../ejemplo-real.js");
+  const buffer = new Uint8Array(Buffer.from(e.fid, "base64")).buffer;
+  const fid = R.parseBruker(buffer, e.acqus, e.procs);
+  assert.equal(fid.nucleus, "1H");
+  assert.ok(fid.referenced && !fid.missingDelay);
+  const p = R.autoPhaseFid(fid);
+  const spec = R.processFid(fid, { lb: 0.3 });
+  const y = R.applyPhase(spec, p.ph0, p.ph1, p.pivot);
+  for (const it of e.integrals) assert.ok(R.integrate(spec.ppm, y, it.lo, it.hi) > 0);
+});
+
 test("las integrales guardan la proporción 2:3:3", () => {
   const { spec, y } = processedExample();
   const q = R.integrate(spec.ppm, y, 4.0, 4.25);

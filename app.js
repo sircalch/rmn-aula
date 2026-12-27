@@ -24,7 +24,7 @@
     if (!s) return;
     const n = s.ppm.length;
     const parts = [state.name];
-    if (fid && fid.nucleus) parts.push(fid.nucleus);
+    if (fid && fid.nucleus && !state.name.endsWith(fid.nucleus)) parts.push(fid.nucleus);
     if (fid) parts.push(fid.sfMHz.toFixed(2) + " MHz", "ancho " + (fid.swHz / fid.sfMHz).toFixed(2) + " ppm");
     else parts.push(s.ppm[0].toFixed(2) + " a " + s.ppm[n - 1].toFixed(2) + " ppm");
     parts.push(n.toLocaleString("es-MX") + " puntos");
@@ -137,7 +137,7 @@
     ctx.textAlign = "center";
     if (!state.spec) {
       ctx.fillStyle = "#607080";
-      ctx.fillText("Arrastra aquí un espectro, o abre el ejemplo simulado.", w / 2, h / 2);
+      ctx.fillText("Arrastra aquí un espectro, o abre un ejemplo.", w / 2, h / 2);
       return;
     }
     const s = scales(), { ppm } = state.spec, y = state.y;
@@ -493,6 +493,19 @@
   $("example").addEventListener("click", () => {
     setData("ejemplo-simulado", RMN.exampleFid(), null);
     status("Ejemplo simulado (parecido al acetato de etilo), con la fase mal a propósito. No es una medición.");
+  });
+  $("example-real").addEventListener("click", () => {
+    const e = EJEMPLO_REAL;
+    const bytes = Uint8Array.from(atob(e.fid), (c) => c.charCodeAt(0));
+    const fid = RMN.parseBruker(bytes.buffer, e.acqus, e.procs);
+    setData("ejemplo-medido", fid, null);
+    const p = RMN.autoPhaseFid(fid);
+    state.pivot = p.pivot;
+    setPhase(p.ph0, p.ph1);
+    state.view = [9, -0.5];
+    state.integrals = e.integrals.map((it) => ({ ...it }));
+    update();
+    status("Espectro medido: datos de Jingyi Hu, doi:10.5281/zenodo.17083860, CC BY 4.0. Las integrales son de muestra, sin asignación química.");
   });
   $("file").addEventListener("change", (e) => { openFiles(e.target.files); e.target.value = ""; });
   $("lb").addEventListener("change", () => transform(false));
