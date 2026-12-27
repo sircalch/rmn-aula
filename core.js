@@ -443,6 +443,32 @@
     };
   }
 
+  /* Busca los experimentos 1D de Bruker en una lista de rutas (una carpeta abierta o arrastrada).
+     Cada experimento es la carpeta que contiene fid y acqus; procs está en pdata/<n>/procs
+     (se prefiere el n más bajo) o suelto junto al fid. Devuelve índices de la lista. */
+  function findExperiments(paths) {
+    const files = paths.map((p, i) => {
+      const parts = p.replace(/\\/g, "/").split("/");
+      const name = parts.pop().toLowerCase();
+      return { i, name, dir: parts.join("/") };
+    });
+    const order = (a, b) => a.localeCompare(b, "en", { numeric: true });
+    return files.filter((f) => f.name === "fid")
+      .map((fid) => {
+        const same = (name) => files.find((f) => f.dir === fid.dir && f.name === name);
+        const acqus = same("acqus");
+        if (!acqus) return null;
+        const prefix = (fid.dir ? fid.dir + "/" : "") + "pdata/";
+        const nested = files
+          .filter((f) => f.name === "procs" && f.dir.startsWith(prefix) && /^\d+$/.test(f.dir.slice(prefix.length)))
+          .sort((a, b) => order(a.dir, b.dir))[0];
+        const procs = nested || same("procs");
+        return { dir: fid.dir, fid: fid.i, acqus: acqus.i, procs: procs ? procs.i : null };
+      })
+      .filter(Boolean)
+      .sort((a, b) => order(a.dir, b.dir));
+  }
+
   /* ---------- Ejemplo simulado ---------- */
 
   /* FID sintético parecido al acetato de etilo a 400 MHz. No es una medición. */
@@ -486,7 +512,7 @@
 
   const api = {
     fft, processFid, applyPhase, autoPhase, autoPhaseFid, strongestPoint, median, noiseLevel, baseline,
-    pickPeaks, integrate, parseDelimited, parseJcamp, decodeAsdf, parseBruker, exampleFid,
+    pickPeaks, integrate, parseDelimited, parseJcamp, decodeAsdf, parseBruker, findExperiments, exampleFid,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RMN = api;

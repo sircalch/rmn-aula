@@ -15,8 +15,11 @@
     <a class="doc" href="practica.html" target="_blank" rel="noopener">Práctica de clase</a>
     <button id="example-real">Ejemplo medido</button>
     <button id="example">Ejemplo simulado</button>
-    <label class="button primary">Abrir espectro…
+    <label class="button">Abrir archivo…
       <input id="file" type="file" multiple accept=".csv,.txt,.tsv,.dx,.jdx,.jcamp,*">
+    </label>
+    <label class="button primary">Abrir carpeta Bruker…
+      <input id="folder" type="file" webkitdirectory>
     </label>
   </div>
 </header>
@@ -87,6 +90,7 @@
       <button id="full">Ver todo <kbd>F</kbd></button>
       <button id="taller" title="Más alto (flecha arriba)">▲</button>
       <button id="shorter" title="Más bajo (flecha abajo)">▼</button>
+      <select id="experiment" aria-label="Experimento" hidden></select>
       <span id="cursor"></span>
     </div>
     <p id="info"></p>

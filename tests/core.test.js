@@ -86,6 +86,27 @@ test("todo texto traducible tiene su versión en inglés", () => {
   assert.deepEqual(used.filter((t) => EN[t] === undefined), []);
 });
 
+test("encuentra los experimentos de una carpeta de Bruker", () => {
+  const paths = [
+    "muestra/10/fid", "muestra/10/acqus", "muestra/10/pdata/2/procs", "muestra/10/pdata/1/procs",
+    "muestra/2/fid", "muestra/2/acqus",
+    "muestra/11/ser", "muestra/11/acqus",
+    "muestra/10/pulseprogram",
+  ];
+  const found = R.findExperiments(paths);
+  assert.deepEqual(found.map((e) => e.dir), ["muestra/2", "muestra/10"]); // en orden numérico, sin el 2D
+  assert.equal(found[0].procs, null);
+  assert.equal(paths[found[1].procs], "muestra/10/pdata/1/procs");
+  assert.equal(R.findExperiments(["fid", "acqus", "procs"])[0].procs, 2); // archivos sueltos
+});
+
+test("la variación amplia incluye todos los niveles de la normal", () => {
+  const { PRESETS } = require("../multiverse.js");
+  for (const key of Object.keys(PRESETS.normal)) {
+    for (const v of PRESETS.normal[key]) assert.ok(PRESETS.amplia[key].includes(v), key + " " + v);
+  }
+});
+
 test("las integrales guardan la proporción 2:3:3", () => {
   const { spec, y } = processedExample();
   const q = R.integrate(spec.ppm, y, 4.0, 4.25);

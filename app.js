@@ -35,6 +35,7 @@
   /* ---------- Carga ---------- */
 
   function setData(name, fid, spec) {
+    if (/^(measured|simulated|ejemplo)-/.test(name)) $("experiment").hidden = true;
     Object.assign(state, { name, fid, integrals: [], unit: null, ref: null, refValue: 1, gain: 1, view: null });
     $("fid-controls").hidden = !fid;
     $("baseline").checked = false;
@@ -63,29 +64,80 @@
     $("ph1").value = ph1;
   }
 
-  async function openFiles(files) {
+  /* Un espectro recién abierto de tu archivo llega ya con la fase ajustada. */
+  function phaseNow() {
+    const p = state.fid ? RMN.autoPhaseFid(state.fid) : RMN.autoPhase(state.spec);
+    state.pivot = p.pivot;
+    setPhase(p.ph0, p.ph1);
+    update();
+  }
+
+  async function openBruker(files, found, label) {
+    const procs = found.procs === null ? "" : await files[found.procs].text();
+    const fid = RMN.parseBruker(await files[found.fid].arrayBuffer(), await files[found.acqus].text(), procs);
+    setData(label || "bruker-" + (fid.nucleus || "1d"), fid, null);
+    phaseNow();
+    status(fid.missingDelay
+      ? T("Aviso: acqus no trae GRPDLY; la fase puede quedar mal en este equipo.")
+      : T("FID de Bruker abierto, con fase automática. Revísala a ojo.") + (fid.referenced ? "" : " " + T("Falta procs y el eje de ppm puede quedar corrido: abre la carpeta del experimento.")), fid.missingDelay);
+  }
+
+  /* files: File[]; paths: la ruta de cada uno dentro de lo que se abrió. */
+  async function openFiles(files, paths) {
     const list = Array.from(files);
     if (!list.length) return;
+    const where = paths || list.map((f) => f.webkitRelativePath || f.name);
+    const picker = $("experiment");
+    picker.hidden = true;
     try {
-      const byName = (n) => list.find((f) => f.name.toLowerCase() === n);
-      const fidFile = byName("fid"), acqus = byName("acqus");
-      if (fidFile || acqus) {
-        if (!fidFile || !acqus) throw new Error(T("Para Bruker selecciona juntos los archivos fid y acqus."));
-        const procs = byName("procs");
-        const fid = RMN.parseBruker(await fidFile.arrayBuffer(), await acqus.text(), procs ? await procs.text() : "");
-        setData("bruker-" + (fid.nucleus || "1d"), fid, null);
-        status(fid.missingDelay
-          ? T("Aviso: acqus no trae GRPDLY; la fase puede quedar mal en este equipo.")
-          : T("FID de Bruker abierto. Ajusta la fase.") + (fid.referenced ? "" : " " + T("Sin el archivo procs el eje de ppm puede quedar corrido.")), fid.missingDelay);
+      const found = RMN.findExperiments(where);
+      if (found.length) {
+        const label = (e) => e.dir || "bruker";
+        const load = (i) => openBruker(list, found[i], found[i].dir).catch((e) => status(T(e.message), true));
+        picker.textContent = "";
+        found.forEach((e, i) => picker.add(new Option(label(e), i)));
+        picker.onchange = () => load(Number(picker.value));
+        picker.hidden = found.length < 2;
+        await load(0);
         return;
       }
-      const file = list[0];
+      const names = where.map((p) => p.split("/").pop().toLowerCase());
+      if (names.includes("fid") || names.includes("acqus")) throw new Error(T("Para Bruker selecciona juntos los archivos fid y acqus."));
+      const i = list.findIndex((f) => /\.(csv|txt|tsv|dx|jdx|jcamp)$/i.test(f.name));
+      if (i < 0 && list.length > 1) throw new Error(T("En esa carpeta no encontré un experimento 1D (fid y acqus) ni un espectro."));
+      const file = list[Math.max(0, i)];
       const text = await file.text();
       const spec = /##JCAMP/i.test(text) ? RMN.parseJcamp(text) : RMN.parseDelimited(text);
       setData(file.name.replace(/\.[^.]+$/, ""), null, spec);
       status(T("Abierto: {0}", file.name));
     } catch (e) {
       status(T(e.message), true);
+    }
+  }
+
+  /* Recorre lo que se arrastró, incluidas las carpetas. */
+  async function openDrop(transfer) {
+    const entries = Array.from(transfer.items || []).map((it) => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+    if (!entries.some((e) => e.isDirectory)) return openFiles(transfer.files);
+    const files = [], paths = [];
+    const walk = async (entry) => {
+      if (entry.isFile) {
+        files.push(await new Promise((ok, no) => entry.file(ok, no)));
+        paths.push(entry.fullPath.replace(/^\//, ""));
+        return;
+      }
+      const reader = entry.createReader();
+      for (;;) { // el navegador entrega el contenido por tandas
+        const batch = await new Promise((ok, no) => reader.readEntries(ok, no));
+        if (!batch.length) break;
+        for (const child of batch) await walk(child);
+      }
+    };
+    try {
+      for (const e of entries) await walk(e);
+      await openFiles(files, paths);
+    } catch (e) {
+      status(T("No pude leer la carpeta."), true);
     }
   }
 
@@ -545,7 +597,9 @@
     update();
     status(T("Espectro medido: datos de Jingyi Hu, doi:10.5281/zenodo.17083860, CC BY 4.0. Las integrales son de muestra, sin asignación química."));
   });
-  $("file").addEventListener("change", (e) => { openFiles(e.target.files); e.target.value = ""; });
+  for (const id of ["file", "folder"]) {
+    $(id).addEventListener("change", (e) => { openFiles(Array.from(e.target.files)); e.target.value = ""; });
+  }
   $("lb").addEventListener("change", () => transform(false));
   $("lb").addEventListener("input", () => { $("lb-out").textContent = Number($("lb").value).toFixed(1) + " Hz"; });
   ["ph0", "ph1"].forEach((id) => $(id).addEventListener("input", update));
@@ -566,7 +620,7 @@
   $("shorter").addEventListener("click", () => scaleBy(1 / 1.5));
 
   document.addEventListener("dragover", (e) => e.preventDefault());
-  document.addEventListener("drop", (e) => { e.preventDefault(); openFiles(e.dataTransfer.files); });
+  document.addEventListener("drop", (e) => { e.preventDefault(); openDrop(e.dataTransfer); });
   if (lang === "en") Object.assign($("lang"), { textContent: "Español", href: location.pathname });
   window.addEventListener("resize", draw);
   draw();

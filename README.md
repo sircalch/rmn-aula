@@ -12,6 +12,7 @@ También puedes descargarlo y abrir `index.html`. No instala nada y tus archivos
 
 ## Qué hace
 
+- Abre la **carpeta** de un experimento de Bruker (con botón o arrastrándola) y busca `fid`, `acqus` y `pdata/1/procs`.
 - **Reporte para entregar:** tras el análisis, descarga una hoja con las decisiones de procesamiento y los intervalos.
 - Interfaz en español e inglés.
 - Abre FID de Bruker (`fid` + `acqus`), JCAMP-DX ya transformado y CSV (ppm, intensidad).
@@ -27,7 +28,9 @@ Reprocesa el mismo dato con todas las combinaciones (diseño factorial completo)
 |---|---|---|---|---|---|
 | estrecha | -0.2, 0, +0.3 | 0, ±1 | 0 | 1, 3 | ×0.9, 1, 1.1 |
 | normal | -0.3, 0, +0.7 | 0, ±1.5, ±3 | 0, ±5 | 0, 1, 3, 5 | ×0.75, 1, 1.3 |
-| amplia | -0.3, 0, +1, +2 | 0, ±3, ±6 | 0, ±10 | ninguna, 0, 1, 3, 5 | ×0.5, 1, 1.6 |
+| amplia | -0.3, 0, +0.7, +1, +2 | 0, ±1.5, ±3, ±6 | 0, ±5, ±10 | ninguna, 0, 1, 3, 5 | ×0.5, 0.75, 1, 1.3, 1.6 |
+
+«Amplia» incluye todas las combinaciones de «normal», así que sus valores extremos nunca son más estrechos. La desviación y el intervalo del 95 % sí pueden salir menores, porque cambian las proporciones de cada caso.
 
 **Estos rangos son supuestos.** El resultado depende de ellos. No se han medido con distintas personas procesando los mismos espectros, así que el intervalo sirve para explorar la sensibilidad del resultado y no es una incertidumbre validada.
 

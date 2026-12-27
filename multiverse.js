@@ -10,7 +10,8 @@
   const PRESETS = {
     estrecha: { lb: [-0.2, 0, 0.3], ph0: [-1, 0, 1], ph1: [0], baseline: [1, 3], width: [0.9, 1, 1.1] },
     normal: { lb: [-0.3, 0, 0.7], ph0: [-3, -1.5, 0, 1.5, 3], ph1: [-5, 0, 5], baseline: [0, 1, 3, 5], width: [0.75, 1, 1.3] },
-    amplia: { lb: [-0.3, 0, 1, 2], ph0: [-6, -3, 0, 3, 6], ph1: [-10, 0, 10], baseline: ["sin", 0, 1, 3, 5], width: [0.5, 1, 1.6] },
+    // incluye todos los niveles de "normal"
+    amplia: { lb: [-0.3, 0, 0.7, 1, 2], ph0: [-6, -3, -1.5, 0, 1.5, 3, 6], ph1: [-10, -5, 0, 5, 10], baseline: ["sin", 0, 1, 3, 5], width: [0.5, 0.75, 1, 1.3, 1.6] },
   };
 
   const NAMES = { lb: "Ensanchamiento", ph0: "Fase de orden 0", ph1: "Fase de orden 1", baseline: "Línea base", width: "Límites de integración" };
